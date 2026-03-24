@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.db
+__pycache__/
+venv/
+.venv/
+dist/
+.DS_Store
+*.log
+ai-engine/venv/
+client/dist/
+backend/data/
