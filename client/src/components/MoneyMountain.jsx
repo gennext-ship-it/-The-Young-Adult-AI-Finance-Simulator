@@ -501,6 +501,7 @@ export default function MoneyMountain() {
   const [particles, setParticles] = useState(false)
   const [particleDone, setParticleDone] = useState(false)
   const speakingRef = useRef(false)
+  const [speakPlaying, setSpeakPlaying] = useState(false)
 
   const mountainBadges = ['BASE_CAMPER','DEBT_CLIMBER','FIRST_INVESTOR','COMPOUND_MASTER','SUMMIT_REACHED','STORM_SURVIVOR','COIN_COLLECTOR']
 
@@ -762,11 +763,13 @@ export default function MoneyMountain() {
                 onClick={async () => {
                   if (speakingRef.current) return
                   speakingRef.current = true
+                  setSpeakPlaying(true)
                   await speak(q.text, 'hi-IN')
                   speakingRef.current = false
+                  setSpeakPlaying(false)
                 }}
-                style={{ marginLeft: 10, background: 'transparent', border: '1px solid #f5c51844', color: '#f5c518', fontSize: 12, padding: '2px 8px', cursor: 'pointer', verticalAlign: 'middle', fontFamily: 'inherit' }}
-              >🔊</button>
+                style={{ marginLeft: 10, background: 'transparent', border: `1px solid ${speakPlaying?'#f5c518':'#f5c51844'}`, color: speakPlaying?'#f5c518':'#f5c51888', fontSize: 12, padding: '2px 8px', cursor: speakPlaying?'default':'pointer', verticalAlign: 'middle', fontFamily: 'inherit', transition: 'all 0.15s' }}
+              >{speakPlaying ? '⏸' : '🔊'}</button>
             </div>
             {q.options.map((opt, i) => (
               <button key={i} className="option-btn"

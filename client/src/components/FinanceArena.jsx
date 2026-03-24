@@ -584,6 +584,7 @@ export default function FinanceArena({ onExit, lang = 'en' }) {
   const timerRef = useRef(null)
   const feedId   = useRef(0)
   const speakingRef = useRef(false)
+  const [speakPlaying, setSpeakPlaying] = useState(false)
 
   function addFeed(text, color, icon) {
     const id = feedId.current++
@@ -787,11 +788,13 @@ export default function FinanceArena({ onExit, lang = 'en' }) {
               onClick={async () => {
                 if (speakingRef.current) return
                 speakingRef.current = true
+                setSpeakPlaying(true)
                 await speak(currentQ.q, 'hi-IN')
                 speakingRef.current = false
+                setSpeakPlaying(false)
               }}
-              style={{ marginLeft:10, background:'transparent', border:'1px solid #f5c51844', color:'#f5c518', fontSize:12, padding:'2px 8px', cursor:'pointer', verticalAlign:'middle', fontFamily:'inherit' }}
-            >🔊</button>
+              style={{ marginLeft:10, background:'transparent', border:`1px solid ${speakPlaying?'#f5c518':'#f5c51844'}`, color: speakPlaying?'#f5c518':'#f5c51888', fontSize:12, padding:'2px 8px', cursor: speakPlaying?'default':'pointer', verticalAlign:'middle', fontFamily:'inherit', transition:'all 0.15s' }}
+            >{speakPlaying ? '⏸' : '🔊'}</button>
           </div>
         </div>
 
