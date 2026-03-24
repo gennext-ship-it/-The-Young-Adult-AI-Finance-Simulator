@@ -18,6 +18,18 @@ function isDevanagari(text) {
 }
 
 /**
+ * AbortSignal with timeout — compatible with Android 8/9 WebViews
+ * that don't support AbortSignal.timeout()
+ */
+function abortAfter(ms) {
+  const ctrl = new AbortController()
+  const id = setTimeout(() => ctrl.abort(), ms)
+  // Attach cleanup so callers can cancel the timer on success
+  ctrl.signal._clearTimer = () => clearTimeout(id)
+  return ctrl.signal
+}
+
+/**
  * Speak text aloud in Hindi.
  *
  * @param {string} text   - Text to speak (English or Hindi)
@@ -33,6 +45,7 @@ export async function speak(text, lang = 'hi-IN') {
       let speakText = text
       if (!alreadyHindi && lang === 'hi-IN') {
         try {
+          const sig = abortAfter(8000)
           const tRes = await fetch(SARVAM_TRANS_URL, {
             method: 'POST',
             headers: {
@@ -48,20 +61,23 @@ export async function speak(text, lang = 'hi-IN') {
               model: 'mayura:v1',
               enable_preprocessing: true,
             }),
-            signal: AbortSignal.timeout(8000),
+            signal: sig,
           })
+          sig._clearTimer?.()
           if (tRes.ok) {
             const data = await tRes.json()
             if (data.translated_text) speakText = data.translated_text
           }
-        } catch {
-          // Translation failed — speak original text with en-IN voice
+        } catch (err) {
+          // Translation failed (timeout, CORS, network) — speak original text with en-IN voice
+          console.warn('[sarvam] Translation failed:', err?.message)
           lang = 'en-IN'
           speakText = text
         }
       }
 
       // Step 2: TTS
+      const ttsSig = abortAfter(12000)
       const ttsRes = await fetch(SARVAM_TTS_URL, {
         method: 'POST',
         headers: {
@@ -79,8 +95,9 @@ export async function speak(text, lang = 'hi-IN') {
           enable_preprocessing: true,
           model: 'bulbul:v2',
         }),
-        signal: AbortSignal.timeout(12000),
+        signal: ttsSig,
       })
+      ttsSig._clearTimer?.()
 
       if (!ttsRes.ok) throw new Error(`tts-${ttsRes.status}`)
       const data = await ttsRes.json()
@@ -100,6 +117,7 @@ export async function speak(text, lang = 'hi-IN') {
 
     } catch (err) {
       console.warn('[sarvam] TTS failed, falling back to Web Speech:', err?.message)
+      // Fall through to Web Speech API below
     }
   }
 
@@ -126,6 +144,7 @@ export async function speak(text, lang = 'hi-IN') {
 export async function translate(text, from = 'en-IN', to = 'hi-IN') {
   if (!SARVAM_KEY) return text
   try {
+    const sig = abortAfter(8000)
     const res = await fetch(SARVAM_TRANS_URL, {
       method: 'POST',
       headers: {
@@ -141,8 +160,9 @@ export async function translate(text, from = 'en-IN', to = 'hi-IN') {
         model: 'mayura:v1',
         enable_preprocessing: true,
       }),
-      signal: AbortSignal.timeout(8000),
+      signal: sig,
     })
+    sig._clearTimer?.()
     if (!res.ok) return text
     const data = await res.json()
     return data.translated_text || text
