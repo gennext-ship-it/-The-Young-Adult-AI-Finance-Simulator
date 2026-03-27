@@ -627,13 +627,32 @@ function DownloadReportCard({ store }) {
 }
 
 // ─── MAIN EXPORT ──────────────────────────────────────────────
-export default function FinanceDashboard({ lang = 'en' }) {
+export default function FinanceDashboard({ lang = 'en', isOnline = true }) {
   const store = useGameStore()
-  const { playerProfile, setProfile } = store
+  const { playerProfile, setProfile, resetLifeState, lifeSavings, debtBalance } = store
+  const [cacheSource, setCacheSource] = useState(null)
+  const [newGameConfirm, setNewGameConfirm] = useState(false)
+
+  useEffect(() => {
+    // Check if offline bundle was served from cache
+    fetch('/offline-bundle.json', { cache: 'only-if-cached', mode: 'same-origin' })
+      .then(res => { if (res.headers.get('X-TYA-Source') === 'cache') setCacheSource('cache') })
+      .catch(() => {})
+  }, [])
 
   function handleReset() {
     if (window.confirm('Reset your profile? This lets you re-do onboarding and pick a different track.')) {
       setProfile(null)
+    }
+  }
+
+  function handleNewGame() {
+    if (newGameConfirm) {
+      resetLifeState()
+      setNewGameConfirm(false)
+    } else {
+      setNewGameConfirm(true)
+      setTimeout(() => setNewGameConfirm(false), 4000)
     }
   }
 
@@ -679,6 +698,74 @@ export default function FinanceDashboard({ lang = 'en' }) {
       <LongitudinalMetrics store={store} />
       <MarketIntel />
       <TipsGlossary />
+
+      {/* ── FEATURE AVAILABILITY MATRIX ── */}
+      <div style={{ marginBottom: 32 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12, paddingBottom: 8, borderBottom: '1px solid #111' }}>
+          <span style={{ fontSize: 16 }}>📡</span>
+          <div>
+            <div style={{ color: '#e8e8e8', fontSize: 12, letterSpacing: '0.12em' }}>OFFLINE AVAILABILITY</div>
+            <div style={{ color: '#444', fontSize: 9, letterSpacing: '0.1em', marginTop: 2 }}>WHICH FEATURES WORK WITHOUT INTERNET</div>
+          </div>
+        </div>
+        <div className="feature-matrix">
+          {[
+            { mode: 'TERMINAL', icon: '✈', offline: true, note: 'All quests and scenarios' },
+            { mode: 'MONEY MOUNTAIN', icon: '⛰', offline: true, note: 'All levels and weather events' },
+            { mode: 'ARENA', icon: '⚡', offline: true, note: 'All questions and warriors' },
+            { mode: 'INTEL', icon: '📊', offline: true, note: 'Dashboard and glossary' },
+            { mode: 'VOICE (SARVAM)', icon: '🔊', offline: false, note: 'Requires internet — device TTS used offline' },
+            { mode: 'PROGRESS SYNC', icon: '🔄', offline: false, note: 'Queued locally, synced on reconnect' },
+          ].map(f => (
+            <div key={f.mode} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', borderBottom: '1px solid #0d0d0d', fontSize: 11 }}>
+              <span style={{ fontSize: 14, width: 20 }}>{f.icon}</span>
+              <span style={{ color: '#ccc', flex: 1, letterSpacing: '0.06em' }}>{f.mode}</span>
+              <span style={{ fontSize: 9, padding: '2px 8px', border: '1px solid', letterSpacing: '0.1em',
+                borderColor: f.offline ? '#00ff8844' : '#ff333344',
+                color: f.offline ? '#00ff88' : '#ff5555',
+                background: f.offline ? '#00ff8808' : '#ff333308',
+              }}>
+                {f.offline ? 'OFFLINE OK' : 'REQUIRES NETWORK'}
+              </span>
+            </div>
+          ))}
+        </div>
+        {!isOnline && (
+          <div style={{ marginTop: 10, padding: '8px 14px', background: '#0a0a0a', border: '1px solid #ffaa0033', color: '#ffaa00', fontSize: 10, letterSpacing: '0.1em' }}>
+            🔇 Voice unavailable offline — using device TTS
+          </div>
+        )}
+        {cacheSource === 'cache' && (
+          <div style={{ marginTop: 8, padding: '6px 14px', background: '#0a0a0a', border: '1px solid #00ff8822', color: '#00ff88', fontSize: 9, letterSpacing: '0.1em' }}>
+            ✓ Loaded from offline cache — X-TYA-Source: cache
+          </div>
+        )}
+      </div>
+
+      {/* ── LIFE STATE + NEW GAME ── */}
+      <div style={{ marginBottom: 32, padding: '16px', background: '#0a0a0a', border: '1px solid #1a1a1a' }}>
+        <div style={{ fontSize: 9, color: '#555', letterSpacing: '0.15em', marginBottom: 12 }}>PERSISTENT FINANCIAL STATE</div>
+        <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', marginBottom: 16 }}>
+          <div>
+            <div style={{ fontSize: 9, color: '#666', letterSpacing: '0.1em', marginBottom: 4 }}>LIFE SAVINGS</div>
+            <div style={{ color: '#00ff88', fontSize: 18 }}>₹{(lifeSavings || 0).toLocaleString('en-IN')}</div>
+          </div>
+          <div>
+            <div style={{ fontSize: 9, color: '#666', letterSpacing: '0.1em', marginBottom: 4 }}>DEBT BALANCE</div>
+            <div style={{ color: debtBalance > 0 ? '#ff3333' : '#555', fontSize: 18 }}>₹{(debtBalance || 0).toLocaleString('en-IN')}</div>
+          </div>
+        </div>
+        <button onClick={handleNewGame} style={{
+          background: newGameConfirm ? '#1a0000' : 'transparent',
+          border: '1px solid ' + (newGameConfirm ? '#ff3333' : '#2a2a2a'),
+          color: newGameConfirm ? '#ff3333' : '#666',
+          fontFamily: "'Share Tech Mono', monospace", fontSize: 10,
+          padding: '8px 16px', cursor: 'pointer', letterSpacing: '0.1em',
+          transition: 'all 0.15s',
+        }}>
+          {newGameConfirm ? '⚠ CONFIRM — RESET LIFE STATE?' : '↺ NEW GAME — RESET SAVINGS & DEBT'}
+        </button>
+      </div>
 
       {/* Footer disclaimer */}
       <div style={{ borderTop: '1px solid #0d0d0d', paddingTop: 12, fontSize: 9, color: '#222', lineHeight: 1.8 }}>

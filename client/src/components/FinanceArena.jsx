@@ -558,9 +558,11 @@ function DefeatScreen({ score, combo, correct, total, warrior, onRestart, onExit
   )
 }
 
+import { playAmbientTone } from '../ambientAudio.js'
+
 // ─── MAIN COMPONENT ───────────────────────────────────────────
 export default function FinanceArena({ onExit, lang = 'en' }) {
-  const { addXP, awardBadge, earnedBadges, addArenaCoins, recordArenaWin, arenaCoins, playerProfile } = useGameStore()
+  const { addXP, awardBadge, earnedBadges, addArenaCoins, recordArenaWin, arenaCoins, playerProfile, voiceAutoPlay } = useGameStore()
 
   const [phase,     setPhase]     = useState('lobby')
   const [warrior,   setWarrior]   = useState(WARRIORS[0])
@@ -646,6 +648,12 @@ export default function FinanceArena({ onExit, lang = 'en' }) {
     return () => clearInterval(timerRef.current)
   }, [phase, qIndex, chosen])
 
+  // Auto-speak question when it loads
+  useEffect(() => {
+    if (phase !== 'playing' || !currentQ || !voiceAutoPlay) return
+    speak(currentQ.q, 'en-IN')
+  }, [phase, qIndex])
+
   function handleTimeout() {
     setChosen(-1); doWrong('⏱ TIME EXPIRED')
     setTimeout(advance, 2000)
@@ -683,7 +691,6 @@ export default function FinanceArena({ onExit, lang = 'en' }) {
     setChosen(idx)
     if (idx === currentQ.correct) {
       const newCombo = combo + 1
-      // Warrior bonus
       const isBonusConcept = warrior.bonus.concept === 'BOSS' ? currentQ.boss : currentQ.concept === warrior.bonus.concept
       const warriorMult = isBonusConcept ? warrior.bonus.mult : 1
       const mult = Math.min(newCombo, 5)
@@ -697,7 +704,11 @@ export default function FinanceArena({ onExit, lang = 'en' }) {
       if (newCombo >= 2) { setShowCombo(true); setTimeout(() => setShowCombo(false), 900) }
       addXP(gained)
       if (newCombo >= 5 && !earnedBadges.includes('COMBO_KING')) { awardBadge('COMBO_KING'); addFeed('BADGE: COMBO KING', '#f5c518', '🏆') }
+      playAmbientTone('correct')
+      speak(currentQ.explain, 'en-IN')
     } else {
+      playAmbientTone('wrong')
+      speak(currentQ.explain, 'en-IN')
       doWrong('WRONG CALL')
     }
     if (hp > 0) setTimeout(advance, 2200)

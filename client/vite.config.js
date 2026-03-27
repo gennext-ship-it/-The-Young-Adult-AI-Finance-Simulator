@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import offlineBundlePlugin from './scripts/offline-bundle-plugin.js'
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), offlineBundlePlugin()],
   server: { port: 5173 },
   build: {
     // Target modern browsers — smaller output, no legacy polyfills

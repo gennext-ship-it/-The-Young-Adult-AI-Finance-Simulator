@@ -45,7 +45,7 @@ export async function speak(text, lang = 'hi-IN') {
       let speakText = text
       if (!alreadyHindi && lang === 'hi-IN') {
         try {
-          const sig = abortAfter(8000)
+          const sig = abortAfter(15000)
           const tRes = await fetch(SARVAM_TRANS_URL, {
             method: 'POST',
             headers: {
@@ -77,7 +77,7 @@ export async function speak(text, lang = 'hi-IN') {
       }
 
       // Step 2: TTS
-      const ttsSig = abortAfter(12000)
+      const ttsSig = abortAfter(20000)
       const ttsRes = await fetch(SARVAM_TTS_URL, {
         method: 'POST',
         headers: {
@@ -144,7 +144,7 @@ export async function speak(text, lang = 'hi-IN') {
 export async function translate(text, from = 'en-IN', to = 'hi-IN') {
   if (!SARVAM_KEY) return text
   try {
-    const sig = abortAfter(8000)
+    const sig = abortAfter(15000)
     const res = await fetch(SARVAM_TRANS_URL, {
       method: 'POST',
       headers: {

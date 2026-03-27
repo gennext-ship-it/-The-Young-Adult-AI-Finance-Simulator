@@ -138,6 +138,14 @@ export const useGameStore = create(
       arenaCoins: 0,
       arenaWins: 0,
 
+      // ── Financial life state (persistent across quests) ──
+      lifeSavings: 10000,
+      debtBalance: 0,
+      portfolioValue: 0,
+
+      // ── Voice preference ──
+      voiceAutoPlay: true,
+
       // ── Player profile (from onboarding) ──
       playerProfile: null,
       setProfile: (profile) => set({ playerProfile: profile }),
@@ -240,6 +248,24 @@ export const useGameStore = create(
 
       addArenaCoins: (amount) => set(s => ({ arenaCoins: s.arenaCoins + amount })),
       recordArenaWin: () => set(s => ({ arenaWins: s.arenaWins + 1 })),
+
+      // ── Financial life state actions ──
+      updateLifeSavings: (delta) => set(s => ({
+        lifeSavings: Math.max(0, s.lifeSavings + delta),
+        portfolioValue: delta > 0 ? s.portfolioValue + delta : s.portfolioValue,
+      })),
+
+      updateDebtBalance: (delta) => set(s => ({
+        debtBalance: Math.max(0, s.debtBalance + delta),
+      })),
+
+      resetLifeState: () => set({
+        lifeSavings: 10000,
+        debtBalance: 0,
+        portfolioValue: 0,
+      }),
+
+      setVoiceAutoPlay: (val) => set({ voiceAutoPlay: val }),
     }),
     { name: 'tya-game-state' }
   )

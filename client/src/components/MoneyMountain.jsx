@@ -489,6 +489,7 @@ export default function MoneyMountain() {
     mountainCoins, mountainLevel, mountainAnswered, weatherSurvived,
     summitReached, compoundScore, streak,
     earnCoins, resolveWeather, climbToLevel, resetMountain, earnedBadges,
+    voiceAutoPlay,
   } = useGameStore()
 
   const [view, setView] = useState('map')          // 'map' | 'climb' | 'summit'
@@ -509,10 +510,18 @@ export default function MoneyMountain() {
     setToast(msg)
   }
 
-  function triggerRandomWeather() {
-    const unseen = WEATHER_EVENTS.filter(e => !weatherSurvived.includes(e.id))
-    if (unseen.length === 0) return
-    const e = unseen[Math.floor(Math.random() * unseen.length)]
+  function triggerWeatherByAccuracy(accuracy) {
+    let condition
+    if (accuracy === 1.0) condition = 'high_accuracy'
+    else if (accuracy >= 0.5) condition = 'medium_accuracy'
+    else condition = 'low_accuracy'
+
+    const candidates = WEATHER_EVENTS.filter(
+      e => e.triggerCondition === condition && !weatherSurvived.includes(e.id)
+    )
+    if (candidates.length === 0) return
+    const e = candidates[Math.floor(Math.random() * candidates.length)]
+    if (voiceAutoPlay) speak(e.title + '. ' + e.description, 'en-IN')
     setWeatherEvent(e)
   }
 
@@ -524,6 +533,7 @@ export default function MoneyMountain() {
     setChosen(null)
     setShowExplain(false)
     setView('climb')
+    if (voiceAutoPlay) speak(lvl.questions[0].text, 'en-IN')
   }
 
   function handleAnswer(optIdx) {
@@ -546,7 +556,11 @@ export default function MoneyMountain() {
       setChosen(null)
       setShowExplain(false)
     } else {
-      // Level complete — climb if coins sufficient
+      // Level complete — compute accuracy for weather trigger
+      const levelQIds = lvl.questions.map(q => q.id)
+      const answeredInLevel = levelQIds.filter(id => mountainAnswered.includes(id))
+      const accuracy = answeredInLevel.length / lvl.questions.length
+
       const nextLevel = lvl.id + 1
       if (nextLevel <= MOUNTAIN_LEVELS.length) {
         const nextLvlData = MOUNTAIN_LEVELS.find(l => l.id === nextLevel)
@@ -559,10 +573,7 @@ export default function MoneyMountain() {
         climbToLevel(5)
         setView('summit')
       } else {
-        // 30% chance of weather event after completing a level
-        if (Math.random() < 0.3) {
-          triggerRandomWeather()
-        }
+        triggerWeatherByAccuracy(accuracy)
         setView('map')
       }
     }
@@ -706,6 +717,27 @@ export default function MoneyMountain() {
                 </div>
               )
             })}
+
+            {/* FINANCIAL FORECAST panel */}
+            {mountainLevel > 1 && (() => {
+              const lastLvl = MOUNTAIN_LEVELS.find(l => l.id === mountainLevel - 1)
+              if (!lastLvl) return null
+              const answered = lastLvl.questions.filter(q => mountainAnswered.includes(q.id)).length
+              const accuracy = answered / lastLvl.questions.length
+              const icon = accuracy === 1 ? '☀' : accuracy >= 0.5 ? '🌤' : '⛈'
+              const label = accuracy === 1 ? 'BONUS INCOMING' : accuracy >= 0.5 ? 'NEUTRAL AHEAD' : 'STORM LIKELY'
+              const color = accuracy === 1 ? '#f5c518' : accuracy >= 0.5 ? '#ffaa00' : '#ff3333'
+              return (
+                <div className="forecast-panel" style={{ marginBottom: 16 }}>
+                  <div style={{ fontSize: 9, color: '#555', letterSpacing: '0.15em', marginBottom: 6 }}>FINANCIAL FORECAST</div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span style={{ fontSize: 20 }}>{icon}</span>
+                    <span style={{ color, fontSize: 11, letterSpacing: '0.1em' }}>{label}</span>
+                    <span style={{ color: '#444', fontSize: 9, marginLeft: 'auto' }}>ACCURACY: {Math.round(accuracy * 100)}%</span>
+                  </div>
+                </div>
+              )
+            })()}
 
             {/* Badges row */}
             <div style={{ marginTop: 24 }}>

@@ -1,162 +1,130 @@
 # The Young Adult — AI Finance Simulator
-> Gamifying Financial Literacy for Bharat: Interactive Learning through Play
 
-A simulation-first, behavioural AI-powered financial literacy platform for young adults (18–30) in India. Users practice real financial decisions — budgeting, credit, scam detection, investing — in consequence-bearing scenarios, with adaptive nudges and measurable behaviour change.
+> Simulation-first financial literacy for young India. Real decisions. Real consequences. Works offline.
 
----
+**Live demo:** https://3b401350.the-young-adult-afs.pages.dev
 
-## Tech Stack & Dependencies
-
-### Frontend
-| Dependency | Version |
-|---|---|
-| React | 18.x |
-| React Native (mobile) | 0.73.x |
-| TypeScript | 5.x |
-| Tailwind CSS | 3.x |
-| i18next (localisation) | 23.x |
-
-### Backend
-| Dependency | Version |
-|---|---|
-| Node.js | 20.x LTS |
-| Express.js | 4.x |
-| Python (AI/ML service) | 3.11.x |
-| FastAPI | 0.110.x |
-
-### AI / Behavioural Engine
-| Dependency | Version |
-|---|---|
-| scikit-learn | 1.4.x |
-| pandas | 2.x |
-| OpenAI API (GPT-4o) | latest |
-
-### Database & Storage
-| Dependency | Version |
-|---|---|
-| PostgreSQL | 16.x |
-| Redis (session/cache) | 7.x |
-| Firebase (offline sync) | 10.x |
-
-### DevOps / Tooling
-| Dependency | Version |
-|---|---|
-| Docker | 24.x |
-| Docker Compose | 2.x |
-| npm | 10.x |
+A gamified PWA that teaches financial literacy through consequence-bearing scenarios — budgeting, credit traps, scam detection, crypto risk, investing, and retirement planning. Built for young adults (18–30) in India on low-bandwidth connections and low-end Android devices.
 
 ---
 
-## Prerequisites
+## Three Core Pillars
 
-Make sure you have the following installed:
-- [Node.js 20 LTS](https://nodejs.org/)
-- [Python 3.11](https://www.python.org/)
-- [Docker & Docker Compose](https://www.docker.com/)
-- [Git](https://git-scm.com/)
+| Pillar | What it means |
+|---|---|
+| **Offline-First** | Fully playable after first load. Service worker pre-caches all content. IndexedDB sync queue for offline progress. |
+| **Voice + Visuals** | Scenarios auto-speak via Sarvam AI TTS. STT hands-free answers. Ambient audio chimes. Animated consequence meters replace text-only feedback. |
+| **Simulation Depth** | Decisions carry forward. `lifeSavings` and `debtBalance` persist across quests. Weather events in Money Mountain are accuracy-driven, not random. |
 
 ---
 
-## Installation & Setup
+## Tech Stack
 
-### 1. Clone the repository
-```bash
-git clone https://github.com/your-org/the-young-adult.git
-cd the-young-adult
-```
+| Layer | Tech |
+|---|---|
+| Frontend | React 18, Vite, Zustand, Tailwind CSS |
+| Voice | Sarvam AI TTS/Translate (`bulbul:v2`), Web Speech API fallback |
+| Offline | Service Worker (Cache API), IndexedDB sync queue, offline-bundle.json |
+| Audio | Web Audio API (synthesised tones — no audio files) |
+| Backend | Node.js + Express (progress sync, optional) |
+| AI Engine | Python FastAPI (behavioural nudges, optional) |
+| Deploy | Cloudflare Pages (frontend), Wrangler CLI |
 
-### 2. Set up environment variables
-```bash
-cp .env.example .env
-```
-Edit `.env` and fill in:
-```
-DATABASE_URL=postgresql://postgres:password@localhost:5432/youngadult
-REDIS_URL=redis://localhost:6379
-OPENAI_API_KEY=your_openai_key_here
-JWT_SECRET=your_jwt_secret_here
-```
+---
 
-### 3. Start infrastructure (DB + Redis) via Docker
-```bash
-docker-compose up -d postgres redis
-```
+## Game Modes
 
-### 4. Install and run the backend (Node.js)
+- **Terminal** — Quest-based financial decision scenarios (Budget, Credit, Scam, Crypto, Invest, Retire)
+- **Money Mountain** — Climb 5 levels answering financial questions, face accuracy-driven weather events
+- **Finance Arena** — Warzone-style timed quiz with warrior operators, combo system, and world tour victory
+- **Intel Dashboard** — Longitudinal metrics, live market data, power-up glossary, offline diagnostics
+
+---
+
+## Quick Start
+
+### Prerequisites
+- Node.js 20 LTS
+- npm 10+
+
+### Run locally
+
 ```bash
-cd backend
+# Clone
+git clone https://github.com/YOUR_USERNAME/the-young-adult-afs.git
+cd the-young-adult-afs
+
+# Install frontend deps
+cd client
 npm install
-npm run migrate        # runs DB migrations
-npm run seed           # seeds demo scenarios and users
-npm run dev            # starts on http://localhost:4000
+
+# Set up environment (optional — voice features need Sarvam API key)
+cp ../.env.example .env
+# Add VITE_SARVAM_API_KEY=your_key_here to client/.env
+
+# Start dev server
+npm run dev
+# → http://localhost:5173
 ```
 
-### 5. Install and run the AI service (Python/FastAPI)
+### Build + Deploy to Cloudflare Pages
+
 ```bash
-cd ai-service
-python -m venv venv
-source venv/bin/activate      # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
-```
-
-### 6. Install and run the frontend (React)
-```bash
-cd frontend
-npm install
-npm run dev            # starts on http://localhost:3000
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
----
-
-## Running the Full Stack with Docker (Recommended)
-```bash
-docker-compose up --build
-```
-This starts all services together. Frontend available at `http://localhost:3000`.
-
----
-
-## Running Tests
-```bash
-# Backend unit tests
-cd backend && npm run test
-
-# Frontend tests
-cd frontend && npm run test -- --run
-
-# AI service tests
-cd ai-service && pytest
+cd client
+npm run build
+npx wrangler pages deploy dist --project-name the-young-adult-afs
 ```
 
 ---
 
-## Testing Credentials
+## Environment Variables
 
-Use these dummy accounts to explore the prototype:
+| Variable | Required | Description |
+|---|---|---|
+| `VITE_SARVAM_API_KEY` | Optional | Sarvam AI API key for TTS + translation. Falls back to Web Speech API if not set. |
+| `VITE_APP_VERSION` | Optional | App version string embedded in offline bundle. Defaults to `1.0.0`. |
 
-| Role | Username / Email | Password | Description |
-|---|---|---|---|
-| New User | `priya@demo.com` | `Demo@1234` | Onboarding flow, budgeting module |
-| Intermediate User | `arjun@demo.com` | `Demo@1234` | Credit + scam simulation unlocked |
-| Advanced User | `meera@demo.com` | `Demo@1234` | All modules including tax & investing |
-| Admin / Reviewer | `admin@demo.com` | `Admin@5678` | Dashboard with behavioural analytics |
-
-> All accounts are pre-seeded with sample decision history and behavioural data for demo purposes.
+Copy `.env.example` to `client/.env` and fill in values.
 
 ---
 
 ## Project Structure
 
 ```
-the-young-adult/
-├── frontend/          # React web app
-├── backend/           # Node.js + Express API
-├── ai-service/        # Python FastAPI — behavioural AI engine
-├── mobile/            # React Native app (offline + voice-first)
-├── docker-compose.yml
+the-young-adult-afs/
+├── client/                        # React PWA (Vite)
+│   ├── public/
+│   │   ├── sw.js                  # Service worker (tya-v5, offline-first)
+│   │   ├── offline-bundle.json    # Generated at build time
+│   │   └── fonts/                 # Self-hosted woff2 fonts (offline-safe)
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Simulation.jsx     # Quest engine + ConsequenceVisualiser + STT
+│   │   │   ├── MoneyMountain.jsx  # Climb game + accuracy-driven weather
+│   │   │   ├── FinanceArena.jsx   # Warzone quiz + warrior system
+│   │   │   ├── DepartureBoard.jsx # Quest selection board
+│   │   │   ├── FinanceDashboard.jsx # Intel + offline diagnostics
+│   │   │   └── Onboarding.jsx     # 4-step player profile setup
+│   │   ├── store/
+│   │   │   └── gameStore.js       # Zustand store (XP, quests, life savings, voice)
+│   │   ├── data/
+│   │   │   └── mountainData.js    # Mountain levels, weather events, summit tools
+│   │   ├── sarvam.js              # TTS + STT + stopSpeaking + startSTT
+│   │   ├── ambientAudio.js        # Web Audio API tones (correct/wrong/fanfare)
+│   │   ├── offlineBundle.js       # Bundle loader + SHA-256 checksum verifier
+│   │   ├── i18n.js                # EN + HI strings
+│   │   ├── App.jsx                # Routing + IndexedDB queue + online/offline
+│   │   └── index.css              # All styles (no CSS modules)
+│   ├── scripts/
+│   │   └── offline-bundle-plugin.js  # Vite plugin — generates offline-bundle.json
+│   └── vite.config.js
+├── backend/                       # Node.js + Express (optional progress sync)
+│   ├── server.js
+│   ├── routes/
+│   └── db.js
+├── ai-engine/                     # Python FastAPI (optional behavioural AI)
+│   └── main.py
+├── wrangler.toml                  # Cloudflare Pages config
 ├── .env.example
 └── README.md
 ```
@@ -165,29 +133,35 @@ the-young-adult/
 
 ## Key Features
 
-- Simulation-first learning — consequence-bearing financial scenarios
-- Behavioural AI — adapts difficulty and nudges based on observed choices
-- Scam simulation engine — evolving phishing and fraud role-play
-- Offline & voice-first — downloadable modules for low-bandwidth access
-- Longitudinal metrics — tracks savings rate, debt trends, scam-detection accuracy
+- **5 financial modules** — Budget, Credit, Scam, Crypto, Invest, Retire (18+ scenarios)
+- **3 new scam scenarios** — WhatsApp job offer, instant loan app trap, influencer investment scheme
+- **Persistent financial state** — `lifeSavings` and `debtBalance` carry across quests
+- **Consequence Visualiser** — animated SVG meters show savings/debt/portfolio impact
+- **AUTO-PLAY voice** — scenarios speak automatically; toggle on/off per session
+- **STT answers** — say "A", "B", or "C" (or Hindi equivalents) to answer hands-free
+- **Accuracy-driven weather** — Money Mountain weather events match your performance
+- **Financial Forecast panel** — shows next likely weather event based on accuracy trend
+- **Offline bundle** — all scenario data pre-cached with SHA-256 integrity check
+- **IndexedDB queue** — offline progress synced when reconnected (500-event cap)
+- **Bilingual** — English + Hindi (Devanagari), Sarvam AI translation
 
 ---
 
-## Accessibility & Localisation
+## Accessibility
 
-- Voice-first flows supported (Hindi, Tamil, Telugu, Bengali — extensible)
-- Offline module download for low-bandwidth environments
-- WCAG-informed UI design (manual testing recommended before production)
-
----
-
-## Hackathon Submission
-
-This project was submitted to **Innovate4FinLit** under the theme:
-*Gamifying Financial Literacy for Bharat — Interactive Learning through Play*
+- Self-hosted fonts (no Google Fonts dependency — works on 2G)
+- ARIA labels on all simulator controls
+- Voice-first design — full gameplay without touching the screen
+- Offline-first — no network required after first load
 
 ---
 
 ## License
 
 MIT License — see [LICENSE](LICENSE) for details.
+
+---
+
+## Hackathon
+
+Submitted to **Innovate4FinLit** — *Gamifying Financial Literacy for Bharat*

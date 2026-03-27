@@ -252,6 +252,7 @@ export const WEATHER_EVENTS = [
     id: 'w-01',
     type: 'STORM',
     icon: '⛈',
+    triggerCondition: 'low_accuracy',
     title: 'MARKET CRASH',
     description: 'The stock market dropped 30% overnight. Your SIP portfolio is down ₹15,000. What do you do?',
     options: [
@@ -265,6 +266,7 @@ export const WEATHER_EVENTS = [
     id: 'w-02',
     type: 'BLIZZARD',
     icon: '🌨',
+    triggerCondition: 'low_accuracy',
     title: 'UNEXPECTED MEDICAL BILL',
     description: 'You receive a ₹40,000 hospital bill. You have ₹50,000 emergency fund and ₹80,000 in investments. What do you do?',
     options: [
@@ -278,6 +280,7 @@ export const WEATHER_EVENTS = [
     id: 'w-03',
     type: 'FOG',
     icon: '🌫',
+    triggerCondition: 'medium_accuracy',
     title: 'INFLATION SURGE',
     description: 'Inflation hits 8%. Your savings account earns 4%. What is happening to your money\'s real value?',
     options: [
@@ -291,6 +294,7 @@ export const WEATHER_EVENTS = [
     id: 'w-04',
     type: 'HEATWAVE',
     icon: '🌡',
+    triggerCondition: 'medium_accuracy',
     title: 'LIFESTYLE INFLATION',
     description: 'You got a ₹20,000 salary raise. Your friend says "upgrade your lifestyle — you earned it!" What is the smart move?',
     options: [
@@ -304,6 +308,7 @@ export const WEATHER_EVENTS = [
     id: 'w-05',
     type: 'LIGHTNING',
     icon: '⚡',
+    triggerCondition: 'low_accuracy',
     title: 'GET-RICH-QUICK SCHEME',
     description: 'A WhatsApp group promises 50% monthly returns on a "guaranteed" investment. Your friend already made ₹10,000. What do you do?',
     options: [
@@ -312,6 +317,34 @@ export const WEATHER_EVENTS = [
       { text: 'Avoid it — 50% monthly is mathematically impossible legitimately', outcome: 'great', coinDelta: +25, message: 'Correct. Legitimate investments return 10–15% annually. 50% monthly is a Ponzi or fraud. If it sounds too good to be true, it is.' },
     ],
     financialLesson: 'If returns sound impossible, they are. Legitimate wealth building is slow and boring. Scams are exciting and fast — until they collapse.',
+  },
+  {
+    id: 'w-06',
+    type: 'SUNSHINE',
+    icon: '☀',
+    triggerCondition: 'high_accuracy',
+    title: 'PERFORMANCE BONUS',
+    description: 'Your employer recognised your financial discipline and awarded a performance bonus. Your emergency fund is fully funded. What do you do with the extra money?',
+    options: [
+      { text: 'Invest it in a SIP — let it compound', outcome: 'great', coinDelta: +25, message: 'Excellent. Investing windfalls is how wealth accelerates. Your future self will thank you.' },
+      { text: 'Spend it on a well-deserved upgrade', outcome: 'good', coinDelta: +10, message: 'Reasonable. Enjoying some of a bonus is healthy. Just ensure your savings rate stays on track.' },
+      { text: 'Keep it in savings — safety first', outcome: 'good', coinDelta: +15, message: 'Solid. Padding your emergency fund is always a good move before investing.' },
+    ],
+    financialLesson: 'Windfalls are wealth accelerators. Invest them before lifestyle inflation absorbs them.',
+  },
+  {
+    id: 'w-07',
+    type: 'RAINBOW',
+    icon: '🌈',
+    triggerCondition: 'high_accuracy',
+    title: 'TAX REFUND',
+    description: 'Your ITR was filed correctly and on time. A tax refund of ₹12,000 has been credited to your account. What is the smartest move?',
+    options: [
+      { text: 'Top up your emergency fund or invest in ELSS', outcome: 'great', coinDelta: +20, message: 'Perfect. Tax refunds are free money — put them to work immediately.' },
+      { text: 'Spend it — it feels like found money', outcome: 'bad', coinDelta: -5, message: 'Tax refunds are your own money returned. Spending them is a missed compounding opportunity.' },
+      { text: 'Pay off any outstanding EMI or credit card balance', outcome: 'great', coinDelta: +20, message: 'Smart. Eliminating high-interest debt with a windfall is one of the best financial moves.' },
+    ],
+    financialLesson: 'File your ITR on time every year. Refunds are your money — invest them, do not spend them.',
   },
 ]
 
