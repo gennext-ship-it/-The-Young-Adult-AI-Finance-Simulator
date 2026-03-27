@@ -1,167 +1,201 @@
-# The Young Adult — AI Finance Simulator
+<div align="center">
 
-> Simulation-first financial literacy for young India. Real decisions. Real consequences. Works offline.
+# ⚡ THE YOUNG ADULT
+### AI Finance Simulator
 
-**Live demo:** https://3b401350.the-young-adult-afs.pages.dev
+**Real decisions. Real consequences. Works anywhere — even offline.**
 
-A gamified PWA that teaches financial literacy through consequence-bearing scenarios — budgeting, credit traps, scam detection, crypto risk, investing, and retirement planning. Built for young adults (18–30) in India on low-bandwidth connections and low-end Android devices.
-
----
-
-## Three Core Pillars
-
-| Pillar | What it means |
-|---|---|
-| **Offline-First** | Fully playable after first load. Service worker pre-caches all content. IndexedDB sync queue for offline progress. |
-| **Voice + Visuals** | Scenarios auto-speak via Sarvam AI TTS. STT hands-free answers. Ambient audio chimes. Animated consequence meters replace text-only feedback. |
-| **Simulation Depth** | Decisions carry forward. `lifeSavings` and `debtBalance` persist across quests. Weather events in Money Mountain are accuracy-driven, not random. |
+[![Live Demo](https://img.shields.io/badge/▶%20LIVE%20DEMO-Cloudflare%20Pages-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://head.the-young-adult-afs.pages.dev)
+[![GitHub](https://img.shields.io/badge/GitHub-gennext--ship--it-181717?style=for-the-badge&logo=github)](https://github.com/gennext-ship-it/the-young-adult-afs)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f5c518?style=for-the-badge)](LICENSE)
+[![Deploy: Cloudflare](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-F38020?style=for-the-badge&logo=cloudflare)](https://dash.cloudflare.com)
 
 ---
 
-## Tech Stack
+*Gamified financial literacy for every young Indian — simulation-first, voice-first, offline-first.*
 
-| Layer | Tech |
-|---|---|
-| Frontend | React 18, Vite, Zustand, Tailwind CSS |
-| Voice | Sarvam AI TTS/Translate (`bulbul:v2`), Web Speech API fallback |
-| Offline | Service Worker (Cache API), IndexedDB sync queue, offline-bundle.json |
-| Audio | Web Audio API (synthesised tones — no audio files) |
-| Backend | Node.js + Express (progress sync, optional) |
-| AI Engine | Python FastAPI (behavioural nudges, optional) |
-| Deploy | Cloudflare Pages (frontend), Wrangler CLI |
+</div>
 
 ---
 
-## Game Modes
+## 🎯 Mission Briefing
 
-- **Terminal** — Quest-based financial decision scenarios (Budget, Credit, Scam, Crypto, Invest, Retire)
-- **Money Mountain** — Climb 5 levels answering financial questions, face accuracy-driven weather events
-- **Finance Arena** — Warzone-style timed quiz with warrior operators, combo system, and world tour victory
-- **Intel Dashboard** — Longitudinal metrics, live market data, power-up glossary, offline diagnostics
+**The Young Adult** is a PWA that teaches financial literacy through **consequence-bearing scenarios** — not passive quizzes. Players make real financial decisions across 6 modules, hear the consequences spoken aloud, and watch their savings/debt meters change in real time.
+
+Built for young adults (18–30) in India on **low-bandwidth connections and low-end Android devices**.
 
 ---
 
-## Quick Start
+## 🏗 Three Core Pillars
 
-### Prerequisites
-- Node.js 20 LTS
-- npm 10+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│  📡 OFFLINE-FIRST      │  🔊 VOICE + VISUALS   │  🎮 SIMULATION  │
+│                        │                       │                 │
+│  Full PWA after first  │  Scenarios auto-speak │  Decisions carry│
+│  load. Service worker  │  via Sarvam AI TTS.   │  forward across │
+│  pre-caches all data.  │  STT hands-free mode. │  quests. Meters │
+│  IndexedDB sync queue. │  Ambient audio chimes.│  show impact.   │
+└─────────────────────────────────────────────────────────────────┘
+```
 
-### Run locally
+---
+
+## 🎮 Game Modes
+
+| Mode | Description |
+|------|-------------|
+| ✈ **TERMINAL** | Quest-based financial decision scenarios — Budget, Credit, Scam, Crypto, Invest, Retire |
+| ⛰ **MONEY MOUNTAIN** | Climb 5 levels answering financial questions. Accuracy-driven weather events. |
+| ⚡ **FINANCE ARENA** | Warzone-style timed quiz with warrior operators, combo system, and world tour victory |
+| 📊 **INTEL DASHBOARD** | Longitudinal metrics, live market data, power-up glossary, offline diagnostics |
+
+---
+
+## 🛠 Tech Stack
+
+```
+Frontend    →  React 18 · Vite · Zustand · Tailwind CSS
+Voice       →  Sarvam AI TTS/Translate (bulbul:v2) · Web Speech API fallback
+Offline     →  Service Worker (Cache API) · IndexedDB · offline-bundle.json
+Audio       →  Web Audio API (synthesised tones — zero audio files)
+Deploy      →  Cloudflare Pages · Wrangler CLI
+```
+
+---
+
+## ✨ Key Features
+
+- **20+ financial scenarios** across 6 modules including 3 new scam scenarios
+  - WhatsApp job offer fraud
+  - Instant loan app data trap
+  - Influencer investment scheme
+- **Consequence Visualiser** — animated SVG savings / debt / portfolio meters
+- **Persistent financial state** — `lifeSavings` and `debtBalance` carry across quests
+- **AUTO-PLAY voice** — scenarios speak automatically; toggle on/off
+- **STT answers** — say "A", "B", or "C" (or Hindi: पहला / दूसरा / तीसरा)
+- **Accuracy-driven weather** — Money Mountain events match your performance
+- **Financial Forecast panel** — predicts next weather event from accuracy trend
+- **Offline bundle** — all data pre-cached with SHA-256 integrity check
+- **IndexedDB queue** — offline progress synced on reconnect (500-event cap)
+- **Bilingual** — English + Hindi, Sarvam AI translation
+
+---
+
+## 🚀 Quick Start
 
 ```bash
 # Clone
-git clone https://github.com/YOUR_USERNAME/the-young-adult-afs.git
-cd the-young-adult-afs
+git clone https://github.com/gennext-ship-it/the-young-adult-afs.git
+cd the-young-adult-afs/client
 
-# Install frontend deps
-cd client
+# Install
 npm install
 
-# Set up environment (optional — voice features need Sarvam API key)
-cp ../.env.example .env
-# Add VITE_SARVAM_API_KEY=your_key_here to client/.env
-
-# Start dev server
+# Run (no API key needed — voice falls back to Web Speech API)
 npm run dev
 # → http://localhost:5173
 ```
 
-### Build + Deploy to Cloudflare Pages
+**Optional — enable Sarvam AI voice:**
+```bash
+echo "VITE_SARVAM_API_KEY=your_key_here" > .env
+```
+
+---
+
+## 📦 Build + Deploy
 
 ```bash
 cd client
 npm run build
+# Generates dist/ + offline-bundle.json with SHA-256 checksum
+
 npx wrangler pages deploy dist --project-name the-young-adult-afs
 ```
 
 ---
 
-## Environment Variables
-
-| Variable | Required | Description |
-|---|---|---|
-| `VITE_SARVAM_API_KEY` | Optional | Sarvam AI API key for TTS + translation. Falls back to Web Speech API if not set. |
-| `VITE_APP_VERSION` | Optional | App version string embedded in offline bundle. Defaults to `1.0.0`. |
-
-Copy `.env.example` to `client/.env` and fill in values.
-
----
-
-## Project Structure
+## 🗂 Project Structure
 
 ```
 the-young-adult-afs/
-├── client/                        # React PWA (Vite)
+│
+├── client/                          # React PWA
 │   ├── public/
-│   │   ├── sw.js                  # Service worker (tya-v5, offline-first)
-│   │   ├── offline-bundle.json    # Generated at build time
-│   │   └── fonts/                 # Self-hosted woff2 fonts (offline-safe)
+│   │   ├── sw.js                    # Service worker v5 (offline-first)
+│   │   ├── offline-bundle.json      # Auto-generated at build time
+│   │   └── fonts/                   # Self-hosted woff2 (works on 2G)
+│   │
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── Simulation.jsx     # Quest engine + ConsequenceVisualiser + STT
-│   │   │   ├── MoneyMountain.jsx  # Climb game + accuracy-driven weather
-│   │   │   ├── FinanceArena.jsx   # Warzone quiz + warrior system
-│   │   │   ├── DepartureBoard.jsx # Quest selection board
+│   │   │   ├── Simulation.jsx       # Quest engine + ConsequenceVisualiser + STT
+│   │   │   ├── MoneyMountain.jsx    # Climb game + accuracy weather
+│   │   │   ├── FinanceArena.jsx     # Warzone quiz + warriors
+│   │   │   ├── DepartureBoard.jsx   # Quest board
 │   │   │   ├── FinanceDashboard.jsx # Intel + offline diagnostics
-│   │   │   └── Onboarding.jsx     # 4-step player profile setup
-│   │   ├── store/
-│   │   │   └── gameStore.js       # Zustand store (XP, quests, life savings, voice)
-│   │   ├── data/
-│   │   │   └── mountainData.js    # Mountain levels, weather events, summit tools
-│   │   ├── sarvam.js              # TTS + STT + stopSpeaking + startSTT
-│   │   ├── ambientAudio.js        # Web Audio API tones (correct/wrong/fanfare)
-│   │   ├── offlineBundle.js       # Bundle loader + SHA-256 checksum verifier
-│   │   ├── i18n.js                # EN + HI strings
-│   │   ├── App.jsx                # Routing + IndexedDB queue + online/offline
-│   │   └── index.css              # All styles (no CSS modules)
-│   ├── scripts/
-│   │   └── offline-bundle-plugin.js  # Vite plugin — generates offline-bundle.json
-│   └── vite.config.js
-├── backend/                       # Node.js + Express (optional progress sync)
-│   ├── server.js
-│   ├── routes/
-│   └── db.js
-├── ai-engine/                     # Python FastAPI (optional behavioural AI)
-│   └── main.py
-├── wrangler.toml                  # Cloudflare Pages config
+│   │   │   └── Onboarding.jsx       # 4-step player setup
+│   │   │
+│   │   ├── store/gameStore.js       # Zustand (XP · quests · lifeSavings · voice)
+│   │   ├── sarvam.js                # TTS · STT · stopSpeaking · startSTT
+│   │   ├── ambientAudio.js          # Web Audio API tones
+│   │   ├── offlineBundle.js         # SHA-256 bundle verifier
+│   │   ├── i18n.js                  # EN + HI strings
+│   │   └── App.jsx                  # Routing · IndexedDB · online/offline
+│   │
+│   └── scripts/
+│       └── offline-bundle-plugin.js # Vite plugin → offline-bundle.json
+│
+├── backend/                         # Node.js + Express (optional sync)
+├── ai-engine/                       # Python FastAPI (optional AI)
+├── wrangler.toml
 ├── .env.example
+├── LICENSE
 └── README.md
 ```
 
 ---
 
-## Key Features
+## 🌐 Environment Variables
 
-- **5 financial modules** — Budget, Credit, Scam, Crypto, Invest, Retire (18+ scenarios)
-- **3 new scam scenarios** — WhatsApp job offer, instant loan app trap, influencer investment scheme
-- **Persistent financial state** — `lifeSavings` and `debtBalance` carry across quests
-- **Consequence Visualiser** — animated SVG meters show savings/debt/portfolio impact
-- **AUTO-PLAY voice** — scenarios speak automatically; toggle on/off per session
-- **STT answers** — say "A", "B", or "C" (or Hindi equivalents) to answer hands-free
-- **Accuracy-driven weather** — Money Mountain weather events match your performance
-- **Financial Forecast panel** — shows next likely weather event based on accuracy trend
-- **Offline bundle** — all scenario data pre-cached with SHA-256 integrity check
-- **IndexedDB queue** — offline progress synced when reconnected (500-event cap)
-- **Bilingual** — English + Hindi (Devanagari), Sarvam AI translation
+| Variable | Required | Description |
+|---|---|---|
+| `VITE_SARVAM_API_KEY` | Optional | Sarvam AI key for TTS + Hindi translation. Falls back to Web Speech API. |
+| `VITE_APP_VERSION` | Optional | Version string in offline bundle. Defaults to `1.0.0`. |
+
+Copy `.env.example` → `client/.env`
 
 ---
 
-## Accessibility
+## 📱 Offline Capability
 
-- Self-hosted fonts (no Google Fonts dependency — works on 2G)
-- ARIA labels on all simulator controls
-- Voice-first design — full gameplay without touching the screen
-- Offline-first — no network required after first load
+| Feature | Offline? |
+|---|---|
+| All quests and scenarios | ✅ Yes |
+| Money Mountain all levels | ✅ Yes |
+| Finance Arena | ✅ Yes |
+| Intel Dashboard | ✅ Yes |
+| Sarvam AI voice | ❌ Needs internet (device TTS used as fallback) |
+| Progress sync | ⏳ Queued locally, synced on reconnect |
 
 ---
 
-## License
+## 🏆 Hackathon
+
+Submitted to **Innovate4FinLit** — *Gamifying Financial Literacy for Bharat*
+
+---
+
+## 📄 License
 
 MIT License — see [LICENSE](LICENSE) for details.
 
 ---
 
-## Hackathon
+<div align="center">
 
-Submitted to **Innovate4FinLit** — *Gamifying Financial Literacy for Bharat*
+**Built for Bharat. Offline-ready. Voice-first. Consequence-bearing.**
+
+[▶ Try it live](https://head.the-young-adult-afs.pages.dev) · [⭐ Star on GitHub](https://github.com/gennext-ship-it/the-young-adult-afs)
+
+</div>
