@@ -8,7 +8,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-gennext--ship--it-181717?style=for-the-badge&logo=github)](https://github.com/gennext-ship-it/the-young-adult-afs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f5c518?style=for-the-badge)](LICENSE)
 
-**Live:** https://head.the-young-adult-afs.pages.dev
+**Live:** https://3b401350.the-young-adult-afs.pages.dev/
 **Repo:** https://github.com/gennext-ship-it/the-young-adult-afs
 
 *Gamified financial literacy for every young Indian — simulation-first, voice-first, offline-first.*
@@ -266,13 +266,6 @@ the-young-adult-afs/
 | `VITE_SARVAM_API_KEY` | `client/.env` | Optional | Sarvam AI key for TTS + Hindi translation |
 | `VITE_APP_VERSION` | `client/.env` | Optional | Version string in offline bundle (default: `1.0.0`) |
 
----
-
-## 🏆 Hackathon Submission
-
-Submitted to **Innovate4FinLit** — *Gamifying Financial Literacy for Bharat*
-
-Repository access for evaluation: **ncfe.hackathon@ncfe.org.in**
 
 ---
 
