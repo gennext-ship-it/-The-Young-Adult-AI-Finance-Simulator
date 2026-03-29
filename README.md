@@ -4,11 +4,11 @@
 
 **Real decisions. Real consequences. Works anywhere — even offline.**
 
-[![Live Demo](https://img.shields.io/badge/▶%20LIVE%20DEMO-Cloudflare%20Pages-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://3b401350.the-young-adult-afs.pages.dev/)
+[![Live Demo](https://img.shields.io/badge/▶%20LIVE%20DEMO-Cloudflare%20Pages-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://head.the-young-adult-afs.pages.dev/)
 [![GitHub](https://img.shields.io/badge/GitHub-gennext--ship--it-181717?style=for-the-badge&logo=github)](https://github.com/gennext-ship-it/the-young-adult-afs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f5c518?style=for-the-badge)](LICENSE)
 
-**Live:** https://3b401350.the-young-adult-afs.pages.dev/
+**Live:** https://head.the-young-adult-afs.pages.dev/
 **Repo:** https://github.com/gennext-ship-it/the-young-adult-afs
 
 *Gamified financial literacy for every young Indian — simulation-first, voice-first, offline-first.*
